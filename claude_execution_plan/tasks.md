@@ -1,0 +1,57 @@
+# Tasks
+
+- [x] Initialize Vite project (`npm create vite@latest . -- --template react`)
+- [x] Install dependencies (`npm install three @types/three @react-three/fiber @react-three/drei @mediapipe/tasks-vision`)
+- [x] Remove boilerplate code (clean `App.jsx`, `index.css`)
+- [x] **Hand Tracking Hook**:
+    - [x] Create `useHandTracking.js` hook.
+    - [x] Initialize `HandLandmarker` singleton.
+    - [x] Manage video element reference and animation frame loop for detection.
+    - [x] Export `hands` state (array of detected hands with landmarks).
+- [x] **3D Scene Setup**:
+    - [x] Create `Scene.jsx` with `<Canvas>`.
+    - [x] Add basic lighting and `<OrbitControls>` (for debugging).
+- [x] **Text Particle System** (NEW - replaced orbs):
+    - [x] Create `TextParticles.jsx` with 1500 small particles.
+    - [x] Use canvas to sample text and generate target positions.
+    - [x] Particles form gesture text when hand gesture detected.
+    - [x] Particles scatter randomly when no gesture.
+    - [x] Smooth transitions between formations with physics-based animation.
+    - [x] Custom GLSL shaders for glowing particle effect.
+    - [x] Additive blending for vibrant colors.
+- [x] **Gesture to Text Mapping**:
+    - [x] peace → "PEACE"
+    - [x] open → "OPEN"
+    - [x] fist → "POWER"
+    - [x] pointing → "POINT"
+    - [x] thumbsUp → "YES!"
+    - [x] thumbsDown → "NO"
+    - [x] rock → "ROCK!"
+    - [x] spock → "LLAP"
+    - [x] love → "LOVE"
+    - [x] ok → "OK"
+    - [x] pinch → "PINCH"
+    - [x] three → "THREE"
+    - [x] four → "FOUR"
+    - [x] gun → "BANG"
+    - [x] call → "CALL ME"
+- [x] **Advanced Features**:
+    - [x] **Time Freeze**: Peace sign freezes particle motion.
+    - [x] **Floating Text**: Custom text follows index finger tip.
+    - [x] **UI & Customization**: Settings panel with text input.
+- [x] **Extended Gestures** (15 total):
+    - [x] Peace, Open Palm, Fist, Point, Thumbs Up/Down
+    - [x] Rock, Spock, Love, OK, Pinch
+    - [x] Three, Four, Gun, Call Me
+- [x] **UI Redesign**:
+    - [x] Modern glassmorphism design
+    - [x] Tabbed settings panel (Gestures / Settings)
+    - [x] Gesture grid showing all available gestures
+    - [x] Active gesture highlighting
+    - [x] Real-time gesture display on left side
+    - [x] Improved debug panel with finger indicators
+- [x] **Polish**:
+    - [x] Smooth particle physics with damping
+    - [x] Gentle rotation when showing text
+    - [x] Freeze indicator overlay
+    - [x] Responsive design
