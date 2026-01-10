@@ -65,14 +65,14 @@ export const GESTURES = {
   thumbsDown: { emoji: '👎', name: 'Thumbs Down', description: 'Slow motion' },
   rock: { emoji: '🤘', name: 'Rock', description: 'Explosive burst' },
   spock: { emoji: '🖖', name: 'Spock', description: 'Split particles' },
-  love: { emoji: '🤟', name: 'Love', description: 'Heart pattern' },
+  fingerHeart: { emoji: '🫰', name: 'Finger Heart', description: 'Heart pattern' },
   ok: { emoji: '👌', name: 'OK', description: 'Circular motion' },
   pinch: { emoji: '🤏', name: 'Pinch', description: 'Shrink area' },
   three: { emoji: '3️⃣', name: 'Three', description: 'Triple effect' },
   four: { emoji: '4️⃣', name: 'Four', description: 'Quad burst' },
   gun: { emoji: '👉', name: 'Gun', description: 'Directional beam' },
   call: { emoji: '🤙', name: 'Call Me', description: 'Wave effect' },
-  unknown: { emoji: '❓', name: 'Unknown', description: 'No effect' }
+  unknown: { emoji: '?', name: 'Unknown', description: 'No effect' }
 }
 
 // Detect specific gestures
@@ -84,6 +84,20 @@ function detectGesture(fingersUp, landmarks) {
   const indexTip = landmarks[8]
   const pinchDist = landmarkDistance(thumbTip, indexTip)
   const isPinching = pinchDist < 0.05
+  
+  // Finger Heart (🫰): thumb tip crosses over/near index finger tip
+  // with middle, ring, pinky curled down
+  const fingerHeartDist = landmarkDistance(thumbTip, indexTip)
+  const thumbIndexCrossing = fingerHeartDist < 0.07 && !middle && !ring && !pinky
+  if (thumbIndexCrossing) {
+    // Check if thumb is crossing over index (thumb tip near index tip area)
+    const indexMcp = landmarks[5] // index finger base
+    const thumbToIndexBase = landmarkDistance(thumbTip, indexMcp)
+    // Thumb should be closer to index tip than to index base for finger heart
+    if (fingerHeartDist < thumbToIndexBase * 0.6) {
+      return 'fingerHeart'
+    }
+  }
   
   // OK sign: thumb and index touching, others up or relaxed
   if (isPinching && middle && ring && pinky) {
@@ -108,11 +122,6 @@ function detectGesture(fingersUp, landmarks) {
     if (fingerGap > 0.08) {
       return 'spock'
     }
-  }
-  
-  // Love sign (ILY): thumb, index, pinky up, middle and ring down
-  if (thumb && index && !middle && !ring && pinky) {
-    return 'love'
   }
   
   // Call me: thumb and pinky up, others down

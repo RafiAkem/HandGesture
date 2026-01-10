@@ -12,7 +12,7 @@ const DEFAULT_GESTURE_CONFIG = {
   thumbsDown: { text: 'NO', colors: ['#ff4444', '#cc2222', '#aa0000'] },
   rock: { text: 'ROCK!', colors: ['#ff00ff', '#ff44ff', '#ff88ff'] },
   spock: { text: 'LLAP', colors: ['#4488ff', '#44aaff', '#44ccff'] },
-  love: { text: 'LOVE', colors: ['#ff4488', '#ff6699', '#ff88aa'] },
+  fingerHeart: { text: 'LOVE', colors: ['#ff4488', '#ff6699', '#ff88aa'] },
   ok: { text: 'OK', colors: ['#ffaa00', '#ffcc00', '#ffee00'] },
   pinch: { text: 'PINCH', colors: ['#ff8800', '#ffaa00', '#ffcc00'] },
   three: { text: 'THREE', colors: ['#88ff88', '#aaffaa', '#ccffcc'] },

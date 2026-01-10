@@ -45,7 +45,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle settings"
       >
-        <span className="toggle-icon">{isOpen ? '×' : '☰'}</span>
+        <span className="toggle-icon">{isOpen ? 'x' : '='}</span>
       </button>
       
       {/* Settings Panel */}
@@ -104,7 +104,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
                 <li><span className="combo-gesture">Open + Open</span> Portal Effect</li>
                 <li><span className="combo-gesture">Peace + Peace</span> Double Wave</li>
                 <li><span className="combo-gesture">Rock + Rock</span> Earthquake</li>
-                <li><span className="combo-gesture">Love + Love</span> Heart Burst</li>
+                <li><span className="combo-gesture">Heart + Heart</span> Heart Burst</li>
                 <li><span className="combo-gesture">Thumbs Up x2</span> Celebration</li>
               </ul>
             </div>
@@ -118,7 +118,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
               <div className="gesture-editor">
                 <div className="editor-header">
                   <button className="back-btn" onClick={() => setEditingGesture(null)}>
-                    ← Back
+                    &larr; Back
                   </button>
                   <h3>
                     {GESTURES[editingGesture]?.emoji} {GESTURES[editingGesture]?.name}
@@ -214,7 +214,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
           <div className="tab-content">
             <div className="setting-group">
               <label htmlFor="fingerText">
-                <span className="label-icon">💬</span>
+                <span className="label-icon-text">[T]</span>
                 Finger Text
               </label>
               <input
@@ -230,7 +230,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
             
             <div className="setting-group">
               <label>
-                <span className="label-icon">✨</span>
+                <span className="label-icon-text">[*]</span>
                 Effect Intensity
               </label>
               <input
@@ -246,7 +246,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
             
             <div className="setting-group">
               <label className="toggle-label">
-                <span className="label-icon">❄️</span>
+                <span className="label-icon-text">[F]</span>
                 Freeze Time (Left Peace)
                 <div className="toggle-switch">
                   <input
@@ -261,7 +261,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
             
             <div className="setting-group">
               <label className="toggle-label">
-                <span className="label-icon">🔧</span>
+                <span className="label-icon-text">[D]</span>
                 Debug Mode
                 <div className="toggle-switch">
                   <input
@@ -277,7 +277,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
             <div className="info-card">
               <h4>Quick Tips</h4>
               <ul>
-                <li>Use both hands for special combo effects!</li>
+                <li>Use both hands for special combo effects</li>
                 <li>Hold gestures steady for best detection</li>
                 <li>Good lighting improves tracking</li>
                 {freezeTimeEnabled && <li>Left hand peace sign freezes time</li>}
@@ -314,7 +314,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
       {showDebug && (
         <div className="debug-panel">
           <div className="debug-header">
-            <span className="debug-icon">📊</span>
+            <span className="debug-icon-text">[#]</span>
             Debug Info
           </div>
           <div className="debug-content">
