@@ -3,12 +3,11 @@ import { HandLandmarker, FilesetResolver } from '@mediapipe/tasks-vision'
 
 const MODEL_ASSET_PATH = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
 
-// Helper to check if a finger is extended
+// Check if finger is extended
 function isFingerExtended(landmarks, fingerTipIdx, fingerPipIdx, wrist) {
   const tip = landmarks[fingerTipIdx]
   const pip = landmarks[fingerPipIdx]
   
-  // Finger is extended if tip is further from wrist than pip
   const tipDist = Math.sqrt(
     Math.pow(tip.x - wrist.x, 2) + 
     Math.pow(tip.y - wrist.y, 2)
@@ -21,7 +20,7 @@ function isFingerExtended(landmarks, fingerTipIdx, fingerPipIdx, wrist) {
   return tipDist > pipDist
 }
 
-// Calculate distance between two landmarks
+// Distance between landmarks
 function landmarkDistance(l1, l2) {
   return Math.sqrt(
     Math.pow(l1.x - l2.x, 2) + 
@@ -30,16 +29,16 @@ function landmarkDistance(l1, l2) {
   )
 }
 
-// Detect which fingers are up
+// Detect fingers up
 function detectFingersUp(landmarks) {
   const wrist = landmarks[0]
   
-  // Thumb - special case (check x distance for right hand approximation)
+  // Thumb
   const thumbTip = landmarks[4]
   const thumbIp = landmarks[3]
   const thumbUp = Math.abs(thumbTip.x - wrist.x) > Math.abs(thumbIp.x - wrist.x)
   
-  // Other fingers: tip index, pip index
+  // Other fingers
   const indexUp = isFingerExtended(landmarks, 8, 6, wrist)
   const middleUp = isFingerExtended(landmarks, 12, 10, wrist)
   const ringUp = isFingerExtended(landmarks, 16, 14, wrist)
@@ -55,7 +54,7 @@ function detectFingersUp(landmarks) {
   }
 }
 
-// Gesture definitions with emoji and description
+// Gestures
 export const GESTURES = {
   peace: { emoji: '✌️', name: 'Peace', description: 'Freeze particles' },
   open: { emoji: '✋', name: 'Open Palm', description: 'Repel particles' },
@@ -75,46 +74,43 @@ export const GESTURES = {
   unknown: { emoji: '?', name: 'Unknown', description: 'No effect' }
 }
 
-// Detect specific gestures
+// Detect gesture
 function detectGesture(fingersUp, landmarks) {
   const { thumb, index, middle, ring, pinky, count } = fingersUp
   
-  // Calculate pinch distance (thumb tip to index tip)
+  // Pinch distance
   const thumbTip = landmarks[4]
   const indexTip = landmarks[8]
   const pinchDist = landmarkDistance(thumbTip, indexTip)
   const isPinching = pinchDist < 0.05
   
-  // Finger Heart (🫰): thumb tip crosses over/near index finger tip
-  // with middle, ring, pinky curled down
+  // Finger Heart: thumb crosses index
   const fingerHeartDist = landmarkDistance(thumbTip, indexTip)
   const thumbIndexCrossing = fingerHeartDist < 0.07 && !middle && !ring && !pinky
   if (thumbIndexCrossing) {
-    // Check if thumb is crossing over index (thumb tip near index tip area)
-    const indexMcp = landmarks[5] // index finger base
+    const indexMcp = landmarks[5]
     const thumbToIndexBase = landmarkDistance(thumbTip, indexMcp)
-    // Thumb should be closer to index tip than to index base for finger heart
     if (fingerHeartDist < thumbToIndexBase * 0.6) {
       return 'fingerHeart'
     }
   }
   
-  // OK sign: thumb and index touching, others up or relaxed
+  // OK sign
   if (isPinching && middle && ring && pinky) {
     return 'ok'
   }
   
-  // Pinch: thumb and index close, others down
+  // Pinch
   if (isPinching && !middle && !ring && !pinky) {
     return 'pinch'
   }
   
-  // Rock sign: index and pinky up, middle and ring down
+  // Rock sign
   if (index && !middle && !ring && pinky) {
     return 'rock'
   }
   
-  // Spock: index+middle up, ring+pinky up, with gap between middle and ring
+  // Spock
   if (index && middle && ring && pinky) {
     const middleTip = landmarks[12]
     const ringTip = landmarks[16]
@@ -124,49 +120,48 @@ function detectGesture(fingersUp, landmarks) {
     }
   }
   
-  // Call me: thumb and pinky up, others down
+  // Call me
   if (thumb && !index && !middle && !ring && pinky) {
     return 'call'
   }
   
-  // Gun: thumb up, index pointing, others down
+  // Gun
   if (thumb && index && !middle && !ring && !pinky) {
     return 'gun'
   }
   
-  // Peace sign: index and middle up, others down
+  // Peace
   if (index && middle && !ring && !pinky && !thumb) {
     return 'peace'
   }
   
-  // Three: index, middle, ring up
+  // Three
   if (index && middle && ring && !pinky) {
     return 'three'
   }
   
-  // Four: all fingers except thumb
+  // Four
   if (index && middle && ring && pinky && !thumb) {
     return 'four'
   }
   
-  // Open palm: all fingers up
+  // Open palm
   if (thumb && index && middle && ring && pinky) {
     return 'open'
   }
   
-  // Fist: no fingers up
+  // Fist
   if (!index && !middle && !ring && !pinky && !thumb) {
     return 'fist'
   }
   
-  // Pointing: only index up
+  // Pointing
   if (index && !middle && !ring && !pinky && !thumb) {
     return 'pointing'
   }
   
-  // Thumbs up: only thumb up
+  // Thumbs up/down
   if (thumb && !index && !middle && !ring && !pinky) {
-    // Check if thumb is pointing up (y position)
     const thumbTip = landmarks[4]
     const wrist = landmarks[0]
     if (thumbTip.y < wrist.y) {
@@ -191,7 +186,7 @@ export function useHandTracking() {
   const animationFrameRef = useRef(null)
   const lastVideoTimeRef = useRef(-1)
 
-  // Initialize MediaPipe HandLandmarker
+  // Initialize MediaPipe
   const initializeHandLandmarker = useCallback(async () => {
     try {
       const vision = await FilesetResolver.forVisionTasks(

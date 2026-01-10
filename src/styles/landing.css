@@ -1,11 +1,5 @@
-/* ========================================
-   LANDING PAGE STYLES
-   Aesthetic: Brutalist-Editorial Hybrid
-   ======================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* ========== Base ========== */
 .landing {
   --land-bg: #0a0a0a;
   --land-fg: #f5f5f0;
@@ -24,7 +18,6 @@
   position: relative;
 }
 
-/* Grain texture overlay */
 .landing-grain {
   position: fixed;
   inset: 0;
@@ -34,7 +27,6 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-/* ========== Navigation ========== */
 .landing-nav {
   position: fixed;
   top: 0;
@@ -86,7 +78,6 @@
   color: var(--land-muted);
 }
 
-/* ========== Hero Section ========== */
 .landing-hero {
   min-height: 100vh;
   display: flex;
@@ -103,7 +94,6 @@
   align-items: center;
 }
 
-/* Hero Left */
 .hero-left {
   max-width: 720px;
 }
@@ -166,7 +156,6 @@
   color: var(--land-muted);
 }
 
-/* Hero Right */
 .hero-right {
   display: flex;
   flex-direction: column;
@@ -270,7 +259,6 @@
   color: var(--land-muted);
 }
 
-/* CTA Button */
 .hero-cta {
   display: flex;
   flex-direction: column;
@@ -344,7 +332,6 @@
   letter-spacing: 0.05em;
 }
 
-/* Scroll Indicator */
 .scroll-indicator {
   position: absolute;
   right: 48px;
@@ -372,7 +359,6 @@
   50% { opacity: 1; transform: scaleY(1.1); }
 }
 
-/* ========== Features Section ========== */
 .landing-features {
   padding: 120px 48px;
   border-top: 1px solid var(--land-border);
@@ -454,7 +440,6 @@
   transform: scaleX(1);
 }
 
-/* ========== Gestures Section ========== */
 .landing-gestures {
   padding: 120px 48px;
   border-top: 1px solid var(--land-border);
@@ -524,7 +509,6 @@
   color: var(--land-muted);
 }
 
-/* ========== Tech Stack ========== */
 .landing-tech {
   padding: 80px 48px;
   border-top: 1px solid var(--land-border);
@@ -557,7 +541,6 @@
   color: var(--land-border-strong);
 }
 
-/* ========== Footer ========== */
 .landing-footer {
   padding: 120px 48px 48px;
   border-top: 1px solid var(--land-border);
@@ -628,7 +611,6 @@
   font-weight: 500;
 }
 
-/* ========== Responsive ========== */
 @media (max-width: 1024px) {
   .hero-content {
     grid-template-columns: 1fr;

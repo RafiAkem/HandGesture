@@ -6,7 +6,7 @@ import { useSettings } from '../context/SettingsContext'
 const PARTICLE_COUNT = 3000
 const PARTICLE_SIZE = 0.15
 
-// Solar system configuration - 3D with tilted orbital planes
+// Solar system configuration
 const SOLAR_SYSTEM = {
   sun: { particles: 300, radius: 0, color: '#ffaa00', size: 1.5, tilt: 0 },
   mercury: { particles: 80, radius: 1.2, color: '#aaaaaa', size: 0.4, speed: 4.0, tilt: 7 * Math.PI / 180 },
@@ -32,111 +32,111 @@ const GESTURE_EFFECTS = {
   peace: {
     text: 'PEACE',
     colors: ['#88ccff', '#aaddff', '#66aaff'],
-    effect: 'wave', // Gentle wave motion
+    effect: 'wave',
     trailLength: 0,
     pulseSpeed: 0.5
   },
   open: {
     text: 'OPEN',
     colors: ['#ffffff', '#ffffcc', '#ffff88'],
-    effect: 'expand', // Particles breathe/expand
+    effect: 'expand',
     trailLength: 0,
     pulseSpeed: 1
   },
   fist: {
     text: 'POWER',
     colors: ['#ff4444', '#ff6600', '#ffaa00'],
-    effect: 'explosion', // Explosive outward burst
+    effect: 'explosion',
     trailLength: 5,
     pulseSpeed: 2
   },
   pointing: {
     text: 'POINT',
     colors: ['#44ff44', '#88ff88', '#aaffaa'],
-    effect: 'trail', // Particles trail behind finger
+    effect: 'trail',
     trailLength: 15,
     pulseSpeed: 0.8
   },
   thumbsUp: {
     text: 'YES!',
     colors: ['#44ff44', '#88ff44', '#aaff00'],
-    effect: 'rise', // Particles float upward
+    effect: 'rise',
     trailLength: 3,
     pulseSpeed: 1.5
   },
   thumbsDown: {
     text: 'NO',
     colors: ['#ff4444', '#cc2222', '#aa0000'],
-    effect: 'fall', // Particles sink downward
+    effect: 'fall',
     trailLength: 3,
     pulseSpeed: 1.5
   },
   rock: {
     text: 'ROCK!',
     colors: ['#ff00ff', '#ff44ff', '#ff88ff'],
-    effect: 'shake', // Vibrating/shaking effect
+    effect: 'shake',
     trailLength: 0,
     pulseSpeed: 3
   },
   spock: {
     text: 'LLAP',
     colors: ['#4488ff', '#44aaff', '#44ccff'],
-    effect: 'split', // V-shaped split
+    effect: 'split',
     trailLength: 0,
     pulseSpeed: 0.7
   },
   love: {
     text: 'LOVE',
     colors: ['#ff4488', '#ff6699', '#ff88aa'],
-    effect: 'hearts', // Floating hearts formation
+    effect: 'hearts',
     trailLength: 0,
     pulseSpeed: 1
   },
   ok: {
     text: 'OK',
     colors: ['#ffaa00', '#ffcc00', '#ffee00'],
-    effect: 'ring', // Ring/circle formation
+    effect: 'ring',
     trailLength: 0,
     pulseSpeed: 1.2
   },
   pinch: {
     text: 'PINCH',
     colors: ['#ff8800', '#ffaa00', '#ffcc00'],
-    effect: 'compress', // Particles squeeze together
+    effect: 'compress',
     trailLength: 0,
     pulseSpeed: 2
   },
   three: {
     text: 'THREE',
     colors: ['#88ff88', '#aaffaa', '#ccffcc'],
-    effect: 'trinity', // Three rotating clusters
+    effect: 'trinity',
     trailLength: 0,
     pulseSpeed: 1
   },
   four: {
     text: 'FOUR',
     colors: ['#8888ff', '#aaaaff', '#ccccff'],
-    effect: 'grid', // Grid formation
+    effect: 'grid',
     trailLength: 0,
     pulseSpeed: 0.8
   },
   gun: {
     text: 'BANG',
     colors: ['#ffff00', '#ffaa00', '#ff4400'],
-    effect: 'shoot', // Projectile particles
+    effect: 'shoot',
     trailLength: 20,
     pulseSpeed: 4
   },
   call: {
     text: 'CALL ME',
     colors: ['#44ffff', '#88ffff', '#aaffff'],
-    effect: 'spiral', // Spiral outward
+    effect: 'spiral',
     trailLength: 8,
     pulseSpeed: 1.5
   }
 }
 
-// Two-hand combo effects
+// Two-hand combos
 const TWO_HAND_COMBOS = {
   'fist+fist': { effect: 'bigExplosion', colors: ['#ff0000', '#ff4400', '#ff8800', '#ffcc00'] },
   'open+open': { effect: 'portal', colors: ['#ffffff', '#aaccff', '#4488ff'] },
@@ -147,7 +147,7 @@ const TWO_HAND_COMBOS = {
   'thumbsUp+thumbsUp': { effect: 'celebration', colors: ['#ffff00', '#ff8800', '#00ff00', '#ff00ff'] }
 }
 
-// Helper to apply orbital tilt
+// Apply orbital tilt
 function applyOrbitalTilt(x, y, z, tilt) {
   const cosT = Math.cos(tilt)
   const sinT = Math.sin(tilt)
@@ -158,7 +158,7 @@ function applyOrbitalTilt(x, y, z, tilt) {
   }
 }
 
-// Generate solar system positions with 3D orbital planes
+// Generate solar system positions
 function getSolarSystemPositions(count, time = 0) {
   const positions = []
   let particleIndex = 0
@@ -335,7 +335,7 @@ function getSolarSystemPositions(count, time = 0) {
   return positions
 }
 
-// Generate heart shape points
+// Generate heart shape
 function getHeartPoints(count, scale = 1) {
   const points = []
   for (let i = 0; i < count; i++) {
@@ -395,23 +395,21 @@ export default function TextParticles({ hands, isFrozen }) {
   const [mode, setMode] = useState('solar')
   const [twoHandCombo, setTwoHandCombo] = useState(null)
   
-  // Use refs for smooth transitions (no re-renders needed)
   const velocitiesRef = useRef(new Float32Array(PARTICLE_COUNT * 3))
   const targetPositionsRef = useRef([])
   const targetColorsRef = useRef([])
-  const transitionProgressRef = useRef(1) // 0 = transitioning, 1 = complete
+  const transitionProgressRef = useRef(1)
   const orbitTimeRef = useRef(0)
   const effectTimeRef = useRef(0)
   
-  // Transition settings
-  const TRANSITION_SPEED = 0.03 // How fast to transition (lower = smoother but slower)
+  const TRANSITION_SPEED = 0.03
   const COLOR_TRANSITION_SPEED = 0.05
   
-  // Get settings for customization
+  // Get settings
   const settings = useSettings()
   const gestureConfig = settings?.gestureConfig || {}
   
-  // Detect two-hand combos and get combined info
+  // Detect two-hand combos
   const twoHandInfo = useMemo(() => {
     if (!hands || hands.length < 2) return null
     const g1 = hands[0].gesture
@@ -422,11 +420,11 @@ export default function TextParticles({ hands, isFrozen }) {
     const text1 = gestureConfig[g1]?.text || GESTURE_EFFECTS[g1]?.text || ''
     const text2 = gestureConfig[g2]?.text || GESTURE_EFFECTS[g2]?.text || ''
     
-    // Combine the texts with a space
-    const combinedText = `${text1} ${text2}`
+      // Combine texts
+      const combinedText = `${text1} ${text2}`
     
-    // Get colors - merge both gesture colors
-    const colors1 = gestureConfig[g1]?.colors || GESTURE_EFFECTS[g1]?.colors || ['#ffffff']
+      // Merge colors
+      const colors1 = gestureConfig[g1]?.colors || GESTURE_EFFECTS[g1]?.colors || ['#ffffff']
     const colors2 = gestureConfig[g2]?.colors || GESTURE_EFFECTS[g2]?.colors || ['#ffffff']
     const combinedColors = [...colors1, ...colors2]
     
@@ -444,9 +442,8 @@ export default function TextParticles({ hands, isFrozen }) {
     }
   }, [hands, gestureConfig])
   
-  // Get current gesture info (single hand or combined)
+  // Get current gesture info
   const gestureInfo = useMemo(() => {
-    // If two hands detected, use combined text
     if (twoHandInfo) {
       return {
         gesture: 'combined',
@@ -459,7 +456,6 @@ export default function TextParticles({ hands, isFrozen }) {
       }
     }
     
-    // Single hand
     if (!hands || hands.length === 0) return null
     const gesture = hands[0].gesture
     if (gesture === 'unknown') return null
@@ -467,7 +463,6 @@ export default function TextParticles({ hands, isFrozen }) {
     const defaultEffect = GESTURE_EFFECTS[gesture]
     if (!defaultEffect) return null
     
-    // Allow customization from settings
     const customText = gestureConfig[gesture]?.text
     const customColors = gestureConfig[gesture]?.colors
     
@@ -482,7 +477,7 @@ export default function TextParticles({ hands, isFrozen }) {
     }
   }, [hands, gestureConfig, twoHandInfo])
   
-  // Update target positions when gesture changes
+  // Update targets on gesture change
   useEffect(() => {
     const newText = gestureInfo?.text || ''
     const newGesture = gestureInfo?.gesture || null
@@ -524,7 +519,7 @@ export default function TextParticles({ hands, isFrozen }) {
       effectTimeRef.current = 0
       
     } else if (!newText && currentText) {
-      // No gesture - transition to solar system
+      // No gesture - return to solar system
       const solarPositions = getSolarSystemPositions(PARTICLE_COUNT, orbitTimeRef.current)
       targetPositionsRef.current = solarPositions.map(p => ({
         x: p.x, y: p.y, z: p.z,
@@ -537,7 +532,7 @@ export default function TextParticles({ hands, isFrozen }) {
       setMode('solar')
       
     } else if (!newText && !currentText && targetPositionsRef.current.length === 0) {
-      // Initial state - show solar system
+      // Initial solar system
       const solarPositions = getSolarSystemPositions(PARTICLE_COUNT, 0)
       targetPositionsRef.current = solarPositions.map(p => ({
         x: p.x, y: p.y, z: p.z,
@@ -548,12 +543,12 @@ export default function TextParticles({ hands, isFrozen }) {
     }
   }, [gestureInfo, currentText])
   
-  // Update two-hand combo state
+  // Update combo state
   useEffect(() => {
     setTwoHandCombo(twoHandInfo)
   }, [twoHandInfo])
   
-  // Initialize particles
+  // Init particles
   const { positions, colors } = useMemo(() => {
     const positions = new Float32Array(PARTICLE_COUNT * 3)
     const colors = new Float32Array(PARTICLE_COUNT * 3)
@@ -577,7 +572,7 @@ export default function TextParticles({ hands, isFrozen }) {
     return { positions, colors }
   }, [])
   
-  // Shader material
+  // Shader
   const shaderMaterial = useMemo(() => {
     return new THREE.ShaderMaterial({
       uniforms: {
@@ -621,7 +616,7 @@ export default function TextParticles({ hands, isFrozen }) {
     })
   }, [])
   
-  // Apply gesture-specific effects
+  // Apply gesture effects
   const applyGestureEffect = (effect, time, i, position, target, velocity) => {
     const i3 = i * 3
     let offsetX = 0, offsetY = 0, offsetZ = 0
@@ -648,7 +643,6 @@ export default function TextParticles({ hands, isFrozen }) {
         break
         
       case 'trail':
-        // Trail effect handled separately in animation loop
         break
         
       case 'rise':
@@ -717,7 +711,6 @@ export default function TextParticles({ hands, isFrozen }) {
         break
         
       case 'combined':
-        // Default effect for two-hand text combination - gentle wave + pulse
         offsetY = Math.sin(time * 1.5 + i * 0.03) * 0.08
         offsetX = Math.cos(time * 1.2 + i * 0.02) * 0.04
         const combinedPulse = 1 + Math.sin(time * 2) * 0.1
@@ -729,7 +722,7 @@ export default function TextParticles({ hands, isFrozen }) {
     return { offsetX, offsetY, offsetZ }
   }
   
-  // Apply two-hand combo effects
+  // Apply combo effects
   const applyComboEffect = (combo, time, i, positions, velocities) => {
     const i3 = i * 3
     
@@ -784,7 +777,7 @@ export default function TextParticles({ hands, isFrozen }) {
     }
   }
   
-  // Animation
+  // Animation loop
   useFrame((state, delta) => {
     if (!pointsRef.current) return
     
@@ -802,12 +795,12 @@ export default function TextParticles({ hands, isFrozen }) {
       effectTimeRef.current += delta
     }
     
-    // Smoothly increment transition progress
+    // Advance transition
     if (transitionProgressRef.current < 1) {
       transitionProgressRef.current = Math.min(1, transitionProgressRef.current + TRANSITION_SPEED)
     }
     
-    // Update orbit time for solar system
+    // Update solar orbit
     if (mode === 'solar' && !isFrozen) {
       orbitTimeRef.current += delta * 0.5
       
@@ -828,35 +821,31 @@ export default function TextParticles({ hands, isFrozen }) {
       }
     }
     
-    // Apply two-hand combo effects (only for special combos with predefined effects)
+    // Apply special combo effects
     if (twoHandCombo && twoHandCombo.isSpecialCombo && !isFrozen) {
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         applyComboEffect(twoHandCombo, time, i, posArray, velocities)
       }
     }
     
-    // Physics and effects
+    // Physics
     const hasGesture = currentGesture !== null
     const isTwoHand = gestureInfo?.isTwoHand || false
     
-    // Smooth lerp factor - frame-rate independent using exponential decay
-    // Higher values = faster movement, lower = smoother/slower
     const transitionFactor = transitionProgressRef.current
     const baseLerpSpeed = 0.08
     const settledLerpSpeed = hasGesture ? 0.12 : 0.10
     const lerpSpeed = baseLerpSpeed + (settledLerpSpeed - baseLerpSpeed) * transitionFactor
-    
-    // Frame-rate independent lerp factor (critically damped - no overshoot)
     const smoothLerp = 1 - Math.pow(1 - lerpSpeed, delta * 60)
     
-    // Get effect - for two-hand combos, use special effect or 'combined', for single hand use gesture effect
+    // Get effect type
     let currentEffect = null
     if (hasGesture && !isTwoHand) {
       currentEffect = GESTURE_EFFECTS[currentGesture]?.effect
     } else if (isTwoHand && twoHandCombo?.isSpecialCombo) {
       currentEffect = twoHandCombo.effect
     } else if (isTwoHand) {
-      currentEffect = 'combined' // Default combined effect for non-special combos
+      currentEffect = 'combined'
     }
     
     for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -876,14 +865,14 @@ export default function TextParticles({ hands, isFrozen }) {
           targetZ += offsets.offsetZ * effectStrength
         }
         
-        // Direct lerping - no velocity, no bounce/overshoot
+        // Lerp positions
         if (!isFrozen) {
           posArray[i3] = THREE.MathUtils.lerp(posArray[i3], targetX, smoothLerp)
           posArray[i3 + 1] = THREE.MathUtils.lerp(posArray[i3 + 1], targetY, smoothLerp)
           posArray[i3 + 2] = THREE.MathUtils.lerp(posArray[i3 + 2], targetZ, smoothLerp)
         }
         
-        // Smooth color transitions
+        // Lerp colors
         if (targetColors[i]) {
           const colorLerpSpeed = COLOR_TRANSITION_SPEED
           colorArray[i3] = THREE.MathUtils.lerp(colorArray[i3], targetColors[i].r, colorLerpSpeed)
@@ -896,12 +885,12 @@ export default function TextParticles({ hands, isFrozen }) {
     pointsRef.current.geometry.attributes.position.needsUpdate = true
     pointsRef.current.geometry.attributes.color.needsUpdate = true
     
-    // Camera/rotation effects - smooth rotation
+    // Camera rotation
     if (hasGesture && !isFrozen) {
       const targetRotY = Math.sin(time * 0.3) * 0.1
       pointsRef.current.rotation.y = THREE.MathUtils.lerp(pointsRef.current.rotation.y, targetRotY, 0.05)
       
-      // Extra rotation for combos
+      // Combo rotation
       if (twoHandCombo) {
         const targetRotX = Math.sin(time * 0.2) * 0.05
         pointsRef.current.rotation.x = THREE.MathUtils.lerp(pointsRef.current.rotation.x, targetRotX, 0.05)
