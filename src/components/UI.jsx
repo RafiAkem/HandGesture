@@ -44,6 +44,7 @@ export default function UI({ hands, isFrozen, currentGestures }) {
         className="settings-toggle"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle settings"
+        aria-expanded={isOpen}
       >
         <span className="toggle-icon">{isOpen ? 'x' : '='}</span>
       </button>
@@ -126,8 +127,9 @@ export default function UI({ hands, isFrozen, currentGestures }) {
                 </div>
                 
                 <div className="setting-group">
-                  <label>Display Text</label>
+                  <label htmlFor="gesture-text">Display Text</label>
                   <input
+                    id="gesture-text"
                     type="text"
                     value={gestureConfig[editingGesture]?.text || ''}
                     onChange={(e) => updateGestureConfig(editingGesture, { text: e.target.value })}
@@ -229,11 +231,12 @@ export default function UI({ hands, isFrozen, currentGestures }) {
             </div>
             
             <div className="setting-group">
-              <label>
+              <label htmlFor="effect-intensity">
                 <span className="label-icon-text">[*]</span>
                 Effect Intensity
               </label>
               <input
+                id="effect-intensity"
                 type="range"
                 min="0.5"
                 max="2"
