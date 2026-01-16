@@ -9,7 +9,7 @@ import './styles/landing.css'
 
 function AppContent() {
   const [showLanding, setShowLanding] = useState(true)
-  const { hands, isLoading, error, isFrozen: rawIsFrozen, currentGestures } = useHandTracking()
+  const { hands, isLoading, error, isFrozen: rawIsFrozen, currentGestures, videoRef } = useHandTracking()
   const { fingerText, freezeTimeEnabled } = useSettings()
   
   // Only freeze if the setting is enabled
@@ -112,7 +112,12 @@ function AppContent() {
       </div>
       
       {/* Settings UI */}
-      <UI hands={hands} isFrozen={isFrozen} currentGestures={currentGestures} />
+      <UI
+        hands={hands}
+        isFrozen={isFrozen}
+        currentGestures={currentGestures}
+        videoRef={videoRef}
+      />
     </div>
   )
 }
