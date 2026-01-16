@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useSettings, COLOR_PRESETS } from '../context/SettingsContext'
 import { GESTURES } from '../hooks/useHandTracking'
 
-export default function UI({ hands, isFrozen, currentGestures }) {
+export default function UI({ hands, isFrozen, currentGestures, videoRef }) {
   const { 
     fingerText, 
     setFingerText, 
@@ -22,6 +22,22 @@ export default function UI({ hands, isFrozen, currentGestures }) {
   const [isOpen, setIsOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('gestures')
   const [editingGesture, setEditingGesture] = useState(null)
+  const [showCamera, setShowCamera] = useState(true)
+  const cameraContainerRef = useRef(null)
+
+  useEffect(() => {
+    if (showCamera && videoRef?.current && cameraContainerRef.current) {
+      const video = videoRef.current
+      // Only append if not already appended
+      if (!cameraContainerRef.current.contains(video)) {
+        cameraContainerRef.current.appendChild(video)
+        video.style.width = '100%'
+        video.style.height = '100%'
+        video.style.objectFit = 'cover'
+        video.style.transform = 'scaleX(-1)' // Mirror effect
+      }
+    }
+  }, [showCamera, videoRef, isOpen]) // Re-check when panel toggles to ensure persistence
   
   const gestureList = Object.entries(GESTURES).filter(([key]) => key !== 'unknown')
   
@@ -276,6 +292,21 @@ export default function UI({ hands, isFrozen, currentGestures }) {
                 </div>
               </label>
             </div>
+
+            <div className="setting-group">
+              <label className="toggle-label">
+                <span className="label-icon-text">[C]</span>
+                Camera Feed
+                <div className="toggle-switch">
+                  <input
+                    type="checkbox"
+                    checked={showCamera}
+                    onChange={(e) => setShowCamera(e.target.checked)}
+                  />
+                  <span className="toggle-slider"></span>
+                </div>
+              </label>
+            </div>
             
             <div className="info-card">
               <h4>Quick Tips</h4>
@@ -370,6 +401,27 @@ export default function UI({ hands, isFrozen, currentGestures }) {
           </div>
         </div>
       )}
+
+      {/* Camera Preview */}
+      <div
+        ref={cameraContainerRef}
+        className={`camera-preview ${showCamera ? 'visible' : ''}`}
+        style={{
+          position: 'fixed',
+          bottom: '24px',
+          left: '24px',
+          width: '240px',
+          aspectRatio: '16/9',
+          background: 'rgba(0,0,0,0.5)',
+          border: '1px solid var(--exp-accent)',
+          borderRadius: '4px',
+          overflow: 'hidden',
+          zIndex: 40,
+          opacity: showCamera ? 1 : 0,
+          pointerEvents: 'none',
+          transition: 'opacity 0.3s ease'
+        }}
+      />
     </>
   )
 }
